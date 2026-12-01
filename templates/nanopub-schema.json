@@ -1,0 +1,83 @@
+{
+  "_note": "声明式结果打包的字段字典、受控词表与示例（示例不冒充正式案例结果）。result.json 按此结构产出。",
+  "relation_vocabulary": {
+    "reports": "报告了某观察或事实",
+    "improves": "在指标上提升（优于基线）",
+    "reduces": "在指标上降低",
+    "correlates_with": "与某量相关（不表因果）",
+    "causes": "因果（需原文明确因果表述）",
+    "outperforms": "性能或效果优于对照",
+    "no_effect": "未观察到显著影响",
+    "equivalent_to": "与某物等价或无显著差异"
+  },
+  "claim_schema": {
+    "subject": "<主体：对象、系统、材料或人群>",
+    "predicate": "<受控关系词，见 relation_vocabulary>",
+    "object": "<客体：指标、结果或类别>",
+    "qualifier": "<数量限定：幅度、方向、显著性、样本量>",
+    "context": "<上下文：条件、对照、数据集>"
+  },
+  "evidence_schema": {
+    "quote": "<直接支撑该 claim 的原文短引，逐字引用>",
+    "figure": "<图表编号，如 Fig.3b；无则 null>",
+    "table": "<表格编号，如 Table 2；无则 null>",
+    "statistics": {
+      "mean": "<均值或 null>",
+      "sd": "<标准差或 null>",
+      "se": "<标准误或 null>",
+      "n": "<样本量或 null>",
+      "p_value": "<p 值或 null>",
+      "effect_size": "<效应量或 null>",
+      "ci": "<置信区间或 null>"
+    },
+    "anchor": "<页码、段落、图表、公式位置>",
+    "type": "direct|indirect"
+  },
+  "method_schema": {
+    "design": "<实验设计：对照、随机、盲法等>",
+    "sample": "<样本、对象、材料及规模>",
+    "procedure": "<关键操作步骤与参数>",
+    "control": "<对照与基线>",
+    "replication": "<重复次数>",
+    "statistical_method": "<统计检验方法与口径>"
+  },
+  "confidence_schema": {
+    "level": "high|medium|low",
+    "reason": "<依据：证据类型、统计显著性与效应量、重复与样本量、来源完整性>"
+  },
+  "flags_vocabulary": {
+    "over_broad": "主张过宽（缺条件或范围）",
+    "no_evidence": "找不到支撑片段",
+    "wrong_relation": "关系方向或类型与原文不符",
+    "missing_statistics": "统计量缺失",
+    "missing_source": "来源元数据缺失"
+  },
+  "nanopub_example": {
+    "id": "NP001",
+    "claim": {
+      "subject": "the proposed catalyst",
+      "predicate": "improves",
+      "object": "oxygen evolution overpotential",
+      "qualifier": "by 45 mV at 10 mA cm-2 relative to the pristine electrode",
+      "context": "in 1 M KOH"
+    },
+    "evidence": {
+      "quote": "the catalyst lowers the OER overpotential by 45 mV compared to the pristine electrode",
+      "figure": "Fig.3b",
+      "table": null,
+      "statistics": {
+        "mean": null,
+        "sd": "2.1 mV",
+        "se": null,
+        "n": 3,
+        "p_value": "0.02",
+        "effect_size": null,
+        "ci": null
+      },
+      "anchor": "p.4 第2段 / Fig.3b",
+      "type": "direct"
+    },
+    "confidence": {"level": "high", "reason": "原文直接陈述，n=3，p 小于 0.05，来源完整"},
+    "flags": []
+  }
+}
