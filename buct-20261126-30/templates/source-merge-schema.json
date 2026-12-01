@@ -1,0 +1,59 @@
+{
+  "_note": "多来源合并与去重的字段字典、受控词表与示例（示例不冒充正式案例结果）。result.json 按此结构产出。",
+  "same_conclusion_criteria": {
+    "subject": "主体一致",
+    "predicate": "关系方向一致",
+    "object": "客体指标一致",
+    "condition": "条件或样本可比"
+  },
+  "difference_type_vocabulary": {
+    "numerical": "数值差异：各方数值不同，需并列或报告范围并给原因",
+    "wording": "措辞差异：术语、翻译或表述偏好不同，需统一表述并给原因"
+  },
+  "source_status_vocabulary": {
+    "support": "该来源支持合并主张",
+    "divergence": "该来源数值或措辞有差异",
+    "missing": "该来源未报告该项"
+  },
+  "merged_nanopub_schema": {
+    "id": "<合并纳米出版物编号>",
+    "merged_claim": {
+      "subject": "<共同主体>",
+      "predicate": "<受控关系词>",
+      "object": "<共同客体指标>",
+      "qualifier": "<各方原始数值并列或范围，不取无依据平均>",
+      "context": "<可比条件>"
+    },
+    "merged_evidence": [
+      {"source": "source-1", "quote": "<原文短引>", "anchor": "<位置>"},
+      {"source": "source-2", "quote": "<原文短引>", "anchor": "<位置>"},
+      {"source": "source-3", "quote": "<原文短引>", "anchor": "<位置>"}
+    ],
+    "method": {"design": "<各方可比条件说明>", "statistical_method": "<统计口径说明>"},
+    "confidence": {"level": "high|medium|low", "reason": "<依据：来源数量、一致性、差异程度>"},
+    "source_refs": [
+      {"source": "source-1", "anchor": "<位置>", "status": "support|divergence|missing"},
+      {"source": "source-2", "anchor": "<位置>", "status": "support|divergence|missing"},
+      {"source": "source-3", "anchor": "<位置>", "status": "support|divergence|missing"}
+    ]
+  },
+  "difference_schema": {
+    "type": "numerical|wording",
+    "field": "<差异字段>",
+    "per_source": {"source-1": "<值>", "source-2": "<值>", "source-3": "<值或 missing>"},
+    "merged_value": "<合并后的取值方式：并列、范围或统一表述>",
+    "reason": "<原因：样本、条件、统计口径、测量误差或表述偏好；未知标 unknown>"
+  },
+  "dedup_schema": {
+    "kept_id": "<保留的合并条目编号>",
+    "merged_claims": ["source-1 的原始主张", "source-2 的原始主张", "source-3 的原始主张"],
+    "merge_reason": "<为何视为同一结论：主体、方向、指标、条件逐项核对>"
+  },
+  "difference_example": {
+    "type": "numerical",
+    "field": "qualifier",
+    "per_source": {"source-1": "45 mV", "source-2": "40 mV", "source-3": "48 mV"},
+    "merged_value": "40 至 48 mV（逐来源并列）",
+    "reason": "三份来源样品制备条件或测量条件不同，不取平均，按范围并列报告"
+  }
+}
