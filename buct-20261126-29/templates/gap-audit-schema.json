@@ -1,0 +1,62 @@
+{
+  "_note": "证据链缺口标注的受控词表、字段字典与示例（示例不冒充正式案例结果）。result.json 按此结构产出。",
+  "gap_type_vocabulary": {
+    "evidence_insufficient": "证据不足：无证据短引、短引不支撑主张、或需推断且推断依据缺失",
+    "statistics_missing": "统计缺失：无统计量、缺样本量、缺显著性检验或效应量、或以单一观测替代统计结论",
+    "figure_table_missing": "图表缺失：主张依赖可视化或表格数据但无对应图表编号，或图表与主张数值不一致"
+  },
+  "severity_vocabulary": {
+    "critical": "证据链断裂，主张当前不成立",
+    "major": "关键环节缺失，主张难以采信",
+    "minor": "可补全但影响有限"
+  },
+  "evidence_chain_status": {
+    "claim_check": "pass|missing|insufficient|weak",
+    "quote_check": "pass|missing|insufficient|weak",
+    "figure_table_check": "pass|missing|insufficient|weak",
+    "statistics_check": "pass|missing|insufficient|weak",
+    "method_check": "pass|missing|insufficient|weak"
+  },
+  "gap_schema": {
+    "claim_id": "<草案中该主张的编号>",
+    "claim_text": "<原主张文本，不改写>",
+    "gap_type": "evidence_insufficient|statistics_missing|figure_table_missing",
+    "severity": "critical|major|minor",
+    "evidence_chain_status": {
+      "claim_check": "pass|missing|insufficient|weak",
+      "quote_check": "pass|missing|insufficient|weak",
+      "figure_table_check": "pass|missing|insufficient|weak",
+      "statistics_check": "pass|missing|insufficient|weak",
+      "method_check": "pass|missing|insufficient|weak"
+    },
+    "gap_description": "<证据链在哪一环节断裂及原因>",
+    "required_minimal_experiment": {
+      "design": "<最小实验设计>",
+      "sample": "<最少样本量与对象>",
+      "control": "<必要对照>",
+      "measurement": "<需采集的指标或补做的图表>",
+      "statistics": "<需报告的统计量>"
+    }
+  },
+  "gap_example": {
+    "claim_id": "NP003",
+    "claim_text": "the treatment reduces mortality compared to control",
+    "gap_type": "statistics_missing",
+    "severity": "major",
+    "evidence_chain_status": {
+      "claim_check": "pass",
+      "quote_check": "pass",
+      "figure_table_check": "pass",
+      "statistics_check": "missing",
+      "method_check": "pass"
+    },
+    "gap_description": "主张给出组间比较但未报告样本量与显著性检验，无法判断差异是否非随机。",
+    "required_minimal_experiment": {
+      "design": "处理组与对照组的前后对照，报告组内均值与离散度",
+      "sample": "每组至少 3 个独立重复，若需统计功效则按预期效应量估算",
+      "control": "同期阴性对照",
+      "measurement": "死亡率结局指标及对应图表",
+      "statistics": "n、均值与 SD 或 SE、p 值或置信区间、效应量"
+    }
+  }
+}
